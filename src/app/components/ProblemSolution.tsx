@@ -1,66 +1,85 @@
 import React from 'react';
+import { Compass, Clock, Brain, Sparkles } from 'lucide-react';
+import Reveal from '@/components/ui/Reveal';
 
 const solutionItems = [
-  { icon: '🎮', title: 'Gamified Knowledge Worlds', text: '3D adventure worlds — from the Forest of Ayurveda to the Observatory of Aryabhata — make ancient wisdom irresistible to children.', useCustomIcon: false, useGameIcon: true },
-  { icon: '📱', title: 'Productive Screen Time in an Engaging Way', text: 'Transform passive screen time into meaningful, active learning experiences — children are captivated by quests, stories, and challenges rooted in India\'s rich heritage.', useCustomIcon: false, useProductiveIcon: true },
-  { icon: '🧠', title: 'Evidence-Informed Pedagogy', text: 'Built on child psychology, IKS research, and NEP 2020 principles — every quest is designed to build life skills, not just knowledge.', useCustomIcon: true },
-  { icon: '🤖', title: 'AI-Driven Personalisation', text: 'Adaptive learning paths guided by domain experts ensure every child progresses at their own pace with culturally rooted content.', useCustomIcon: false, useAIIcon: true },
+  {
+    num: '01',
+    icon: Compass,
+    title: 'Story-Driven Knowledge Worlds',
+    tag: 'Immersive Architecture',
+    text: 'Six vivid realms — from the Forest of Ayurveda to the Observatory of Aryabhata — turn ancient Indian wisdom into structured discovery.',
+    iconBg: 'bg-saffron-gradient text-white',
+  },
+  {
+    num: '02',
+    icon: Clock,
+    title: 'Productive Screen Time',
+    tag: 'Active Engagement',
+    text: 'Replace passive scrolling with purposeful challenges, moral reasoning, and cultural curiosity rooted in India\'s heritage.',
+    iconBg: 'bg-forest-gradient text-white',
+  },
+  {
+    num: '03',
+    icon: Brain,
+    title: 'Evidence-Informed Pedagogy',
+    tag: 'NEP 2020 & Psychology',
+    text: 'Built on child psychology, IKS research, and NEP 2020 principles to nurture emotional resilience and real-world life skills.',
+    iconBg: 'bg-indigo-gradient text-white',
+  },
+  {
+    num: '04',
+    icon: Sparkles,
+    title: 'Adaptive Personalisation',
+    tag: 'Child-Paced',
+    text: 'Guided learning paths tailored by domain experts ensure every learner progresses at their own pace without pressure.',
+    iconBg: 'bg-gradient-to-br from-amber-500 to-orange-500 text-white',
+  },
 ];
 
 export default function ProblemSolution() {
   return (
-    <section className="w-full pt-20 pb-8 px-4 lg:px-8 xl:px-10 2xl:px-16 bg-background">
+    <section className="w-full py-20 px-4 lg:px-8 xl:px-10 2xl:px-16 bg-background">
       <div className="max-w-screen-2xl mx-auto">
-        <div className="max-w-2xl mx-auto">
-          {/* Solution */}
-          <span className="inline-block text-blue-700 text-xs font-bold uppercase tracking-widest px-4 py-1.5 rounded-full mb-4 border border-blue-200" style={{ backgroundColor: '#eff5f5' }}>
-            Our Solution
-          </span>
-          <h2 className="text-hero-md text-indigo-deep mb-6">Bharath JnanaYatra Bridges the Gap</h2>
-          <div className="space-y-5">
-            {solutionItems?.map((item) => (
-              <div key={`sol-${item?.title}`} className="flex items-start gap-5 bg-blue-50 rounded-xl p-6 border border-blue-100">
-                <span className="min-w-[96px] flex items-center justify-center">
-                  {item?.useCustomIcon ? (
-                    <img
-                      src="/assets/images/psycho_sit-1788689341857.jpeg"
-                      alt="Psychologist playing with a child — evidence-informed pedagogy"
-                      className="w-24 h-24 rounded-xl object-cover border-2 border-blue-300"
-                    />
-                  ) : item?.useProductiveIcon ? (
-                    <img
-                      src="/assets/images/Productive_time-1788694576140.png"
-                      alt="Stopwatch timer icon representing Productive Screen Time"
-                      className="w-24 h-24 rounded-xl object-cover border-2 border-blue-300"
-                    />
-                  ) : item?.useGameIcon ? (
-                    <img
-                      src="/assets/images/video-game-1788694407711.jpg"
-                      alt="Game controller representing Gamified Knowledge Worlds"
-                      className="w-24 h-24 rounded-xl object-cover border-2 border-blue-300"
-                    />
-                  ) : item?.useAIIcon ? (
-                    <img
-                      src="/assets/images/Screenshot_2026-09-06_171002-1788694818268.png"
-                      alt="AI brain circuit representing AI-Driven Personalisation"
-                      className="w-24 h-24 rounded-xl object-cover border-2 border-blue-300"
-                    />
-                  ) : (
-                    <span className="w-24 h-24 rounded-xl border-2 border-blue-300 bg-white flex items-center justify-center text-5xl">
-                      {item?.icon}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+          {/* Left Editorial Column */}
+          <Reveal className="lg:col-span-4 lg:sticky lg:top-24">
+            <span className="inline-block bg-primary/10 text-primary text-xs font-bold uppercase tracking-widest px-3.5 py-1 rounded-full mb-4 border border-primary/20">
+              Our Architecture
+            </span>
+            <h2 className="text-hero-md text-indigo-deep mb-4">
+              Bharath JnanaYatra Bridges the Gap
+            </h2>
+            <p className="text-muted-foreground text-sm sm:text-base leading-relaxed">
+              Modern schooling optimizes for exams while leaving emotional resilience and cultural roots behind. We bridge that divide for ages 8–16 and curious learners everywhere.
+            </p>
+          </Reveal>
+
+          {/* Right 2x2 Architectural Grid */}
+          <div className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-5">
+            {solutionItems.map((item, idx) => {
+              const IconComponent = item.icon;
+              return (
+                <Reveal key={`sol-${item.title}`} delayMs={idx * 80}>
+                  <div className="group h-full flex flex-col rounded-2xl p-6 border border-border bg-card shadow-warm world-card-3d">
+                    <div className="flex items-center justify-between mb-5">
+                      <div className={`w-11 h-11 rounded-xl ${item.iconBg} flex items-center justify-center shadow-sm`}>
+                        <IconComponent size={20} />
+                      </div>
+                      <span className="text-xs font-extrabold text-muted-foreground/60 font-tabular">
+                        {item.num}
+                      </span>
+                    </div>
+                    <span className="text-[11px] font-bold uppercase tracking-wider text-primary mb-1.5">
+                      {item.tag}
                     </span>
-                  )}
-                </span>
-                <div>
-                  <p className="text-base font-bold text-blue-800 mb-1">{item?.title}</p>
-                  <p className="text-sm text-muted-foreground leading-relaxed">{item?.text}</p>
-                </div>
-              </div>
-            ))}
+                    <h3 className="text-lg font-extrabold text-indigo-deep mb-2">{item.title}</h3>
+                    <p className="text-sm text-muted-foreground leading-relaxed">{item.text}</p>
+                  </div>
+                </Reveal>
+              );
+            })}
           </div>
-          <p className="mt-6 text-sm text-center text-muted-foreground italic">
-            This is not only meant for children but for anyone who wants to explore Our wisdom.
-          </p>
         </div>
       </div>
     </section>

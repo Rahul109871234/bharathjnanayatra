@@ -201,6 +201,48 @@
   100% { background-position: 200% 0; }
 }
 
+@keyframes mandalaSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes pulseGlow {
+  0%, 100% { opacity: 0.45; transform: scale(1); }
+  50% { opacity: 0.75; transform: scale(1.06); }
+}
+
+.animate-mandala-slow {
+  animation: mandalaSpin 60s linear infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulseGlow 4s ease-in-out infinite;
+}
+
+.world-card-3d {
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
+}
+
+.world-card-3d:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 18px 40px -12px rgba(255, 107, 53, 0.24), 0 4px 14px rgba(38, 70, 83, 0.08);
+}
+
+@keyframes revealUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-reveal-up {
+  animation: revealUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
 .animate-fade-in-scale {
   animation: fadeInScale 0.4s ease-out forwards;
 }

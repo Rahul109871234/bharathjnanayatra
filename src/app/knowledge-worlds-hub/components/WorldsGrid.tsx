@@ -215,7 +215,7 @@ export default function WorldsGrid() {
               key={world.id}
               className={`relative rounded-2xl border overflow-hidden transition-all duration-250 ${
                 isLocked
-                  ? 'opacity-70 cursor-not-allowed' :'world-card-glow cursor-pointer hover:-translate-y-0.5 active:scale-[0.98]'
+                  ? 'opacity-70 cursor-not-allowed' :'world-card-3d cursor-pointer active:scale-[0.98]'
               }`}
               style={{ borderColor: world.borderColor, background: `linear-gradient(135deg, ${world.bgFrom}, ${world.bgTo})` }}
             >

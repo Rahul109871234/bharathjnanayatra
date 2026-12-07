@@ -1,6 +1,7 @@
 import React from 'react';
 import Link from 'next/link';
 import AppLogo from '@/components/ui/AppLogo';
+import { ShieldCheck } from 'lucide-react';
 
 export default function HomeFooter() {
   return (
@@ -12,25 +13,29 @@ export default function HomeFooter() {
               <AppLogo size={36} />
               <div>
                 <span className="font-extrabold text-white text-base block">Bharath JnanaYatra</span>
-                <span className="text-white/40 text-xs">भारत ज्ञानयात्रा</span>
+                <span className="text-white/50 text-xs">भारत ज्ञानयात्रा</span>
               </div>
             </div>
-            <p className="text-white/60 text-sm leading-relaxed max-w-sm">
-              Transforming India&apos;s ancient knowledge traditions into gamified adventures for the digital generation.
+            <p className="text-white/70 text-sm leading-relaxed max-w-sm mb-4">
+              Transforming India&apos;s ancient knowledge traditions into meaningful learning adventures for the digital generation.
             </p>
+            <div className="inline-flex items-center gap-2 text-xs text-emerald-300 bg-emerald-500/10 border border-emerald-400/20 rounded-full px-3 py-1">
+              <ShieldCheck size={14} />
+              <span>Child-safe · No tracking · DPDP Act 2023 aligned</span>
+            </div>
           </div>
 
           <div>
-            <h4 className="text-white font-bold text-sm mb-4 uppercase tracking-widest">Explore</h4>
+            <h4 className="text-white font-bold text-sm mb-4 uppercase tracking-widest">Platform</h4>
             <ul className="space-y-2">
               {[
-                { label: 'Knowledge Worlds', href: '/knowledge-worlds-hub' },
-                { label: 'My Adventure', href: '/knowledge-world-adventure' },
-                { label: 'Start Journey', href: '/sign-up-login-screen' },
-              ]?.map((l) => (
-                <li key={`footer-${l?.label}`}>
-                  <Link href={l?.href} className="text-white/50 hover:text-white text-sm transition-colors">
-                    {l?.label}
+                { label: 'Home', href: '/' },
+                { label: 'Knowledge Worlds', href: '/worlds' },
+                { label: 'For Schools', href: '/schools' },
+              ].map((l) => (
+                <li key={`footer-${l.label}`}>
+                  <Link href={l.href} className="text-white/60 hover:text-white text-sm transition-colors">
+                    {l.label}
                   </Link>
                 </li>
               ))}
@@ -38,11 +43,16 @@ export default function HomeFooter() {
           </div>
 
           <div>
-            <h4 className="text-white font-bold text-sm mb-4 uppercase tracking-widest">Connect</h4>
+            <h4 className="text-white font-bold text-sm mb-4 uppercase tracking-widest">Company</h4>
             <ul className="space-y-2">
-              {['For Schools', 'About Us', 'Blog', 'Contact']?.map((l) => (
-                <li key={`footer-link-${l}`}>
-                  <span className="text-white/50 text-sm cursor-pointer hover:text-white transition-colors">{l}</span>
+              {[
+                { label: 'Founder\'s Story', href: '/about' },
+                { label: 'Early Access Pass', href: '/waitlist' },
+              ].map((l) => (
+                <li key={`footer-link-${l.label}`}>
+                  <Link href={l.href} className="text-white/60 hover:text-white text-sm transition-colors">
+                    {l.label}
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -51,8 +61,8 @@ export default function HomeFooter() {
 
         <div className="mandala-divider mb-6" />
         <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p className="text-white/30 text-xs">© 2026 Bharath JnanaYatra. All rights reserved.</p>
-          <p className="text-white/30 text-xs italic">ज्ञानं परमं ध्येयम् — Knowledge is the supreme goal</p>
+          <p className="text-white/40 text-xs">© 2026 Bharath JnanaYatra. All rights reserved.</p>
+          <p className="text-white/40 text-xs italic">ज्ञानं परमं ध्येयम् — Knowledge is the supreme goal</p>
         </div>
       </div>
     </footer>

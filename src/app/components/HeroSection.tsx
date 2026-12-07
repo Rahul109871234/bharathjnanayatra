@@ -1,97 +1,109 @@
 import React from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { Sparkles, Compass } from 'lucide-react';
+import { ArrowRight, ShieldCheck, BookOpen, Layers } from 'lucide-react';
+
+const pillars = [
+  { label: 'Curriculum', value: '6 IKS Realms' },
+  { label: 'Audience', value: 'Ages 8–16 & Schools' },
+  { label: 'Privacy', value: 'DPDP Act 2023 Safe' },
+];
 
 export default function HeroSection() {
   return (
-    <section className="relative w-full overflow-hidden min-h-[55vh] flex items-center">
-      {/* Background */}
-      <div className="absolute inset-0 bg-indigo-gradient" />
-      {/* Gradient overlay */}
-      <div className="absolute inset-0 bg-gradient-to-b from-indigo-deep/80 via-indigo-deep/60 to-indigo-deep/90" />
+    <section className="relative w-full overflow-hidden bg-indigo-deep border-b border-white/10">
+      {/* Subtle architectural grid & warm radial glow */}
+      <div
+        className="absolute inset-0 opacity-[0.07] pointer-events-none"
+        style={{
+          backgroundImage:
+            'linear-gradient(to right, #F4A261 1px, transparent 1px), linear-gradient(to bottom, #F4A261 1px, transparent 1px)',
+          backgroundSize: '64px 64px',
+        }}
+      />
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(255,107,53,0.18),transparent_55%),radial-gradient(ellipse_at_bottom_left,rgba(45,106,79,0.22),transparent_55%)] pointer-events-none" />
 
-      {/* Decorative floating elements */}
-      <div className="absolute top-16 left-8 text-4xl float-animation opacity-60">🌸</div>
-      <div className="absolute top-32 right-12 text-3xl float-animation-delay-1 opacity-50">⭐</div>
-      <div className="absolute bottom-24 left-16 text-3xl float-animation-delay-2 opacity-50">🪷</div>
-      <div className="absolute top-24 right-1/3 text-2xl float-animation opacity-40">🦚</div>
-      <div className="absolute bottom-32 right-24 text-4xl float-animation-delay-1 opacity-40">🌿</div>
-      <div className="absolute top-1/2 left-4 text-2xl float-animation-delay-2 opacity-30">✨</div>
+      <div className="relative z-10 w-full max-w-screen-2xl mx-auto px-4 lg:px-8 xl:px-10 2xl:px-16 py-16 lg:py-24">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+          {/* Left: Editorial Copy */}
+          <div className="lg:col-span-7 text-center lg:text-left animate-reveal-up">
+            <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/[0.06] border border-white/15 mb-6">
+              <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
+              <span className="text-[11px] font-bold text-gold uppercase tracking-widest">
+                NEP 2020 Aligned · Indian Knowledge Systems
+              </span>
+            </div>
 
-      {/* Mandala decoration top-right */}
-      <div className="absolute top-0 right-0 w-96 h-96 opacity-10">
-        <svg viewBox="0 0 200 200" className="w-full h-full text-gold">
-          <circle cx="100" cy="100" r="90" fill="none" stroke="currentColor" strokeWidth="0.5" />
-          <circle cx="100" cy="100" r="70" fill="none" stroke="currentColor" strokeWidth="0.5" />
-          <circle cx="100" cy="100" r="50" fill="none" stroke="currentColor" strokeWidth="0.5" />
-          {[0,30,60,90,120,150,180,210,240,270,300,330]?.map((angle, i) => (
-            <line
-              key={`mandala-line-${i}`}
-              x1="100" y1="10" x2="100" y2="190"
-              stroke="currentColor" strokeWidth="0.5"
-              transform={`rotate(${angle} 100 100)`}
-            />
-          ))}
-        </svg>
-      </div>
+            <h1 className="text-hero-xl text-white tracking-tight mb-6">
+              Ancient Indian Wisdom,{' '}
+              <span className="gradient-text-saffron">Structured for Young Minds</span>
+            </h1>
 
-      <div className="relative z-10 w-full max-w-screen-2xl mx-auto px-4 lg:px-8 xl:px-10 2xl:px-16 py-10">
-        <div className="flex flex-col md:flex-row items-center gap-8 md:gap-12">
-          {/* Left: Image */}
-          <div className="flex-shrink-0 w-full md:w-[340px] lg:w-[420px] flex items-center justify-center">
-            <div className="relative w-[280px] h-[280px] md:w-[320px] md:h-[320px] lg:w-[400px] lg:h-[400px]">
-              <Image
-                src="/assets/images/BJY_Logo-1788517325077.png"
-                alt="Bharath JnanaYatra — An Adventure into Indian Knowledge Systems illustrated poster"
-                fill
-                className="object-contain"
-                priority
-              />
+            <p className="text-base sm:text-lg text-white/75 font-normal mb-9 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+              Bharath JnanaYatra transforms Ayurveda, Yoga, Astronomy, Ecology, and Panchatantra into story-driven learning realms that build emotional resilience, clarity, and real-world life skills.
+            </p>
+
+            {/* Primary CTAs */}
+            <div className="flex flex-wrap items-center justify-center lg:justify-start gap-4 mb-10">
+              <Link
+                href="/waitlist"
+                className="inline-flex items-center gap-2.5 bg-saffron-gradient text-white font-bold px-7 py-3.5 rounded-xl hover:opacity-95 hover:-translate-y-0.5 active:scale-95 transition-all duration-150 shadow-warm-lg text-sm sm:text-base"
+              >
+                Join Early Access
+                <ArrowRight size={17} />
+              </Link>
+              <Link
+                href="/worlds"
+                className="inline-flex items-center gap-2.5 bg-white/[0.07] border border-white/20 text-white font-semibold px-7 py-3.5 rounded-xl hover:bg-white/[0.14] hover:-translate-y-0.5 active:scale-95 transition-all duration-150 text-sm sm:text-base"
+              >
+                Explore 6 Worlds
+              </Link>
+            </div>
+
+            {/* Clean Trust Strip */}
+            <div className="flex flex-wrap items-center justify-center lg:justify-start gap-x-6 gap-y-2 text-xs text-white/65 font-medium pt-4 border-t border-white/10">
+              <span className="inline-flex items-center gap-1.5">
+                <ShieldCheck size={14} className="text-emerald-400" />
+                Zero Ads · Zero Tracking
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <BookOpen size={14} className="text-gold" />
+                Evidence-Informed Pedagogy
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <Layers size={14} className="text-primary" />
+                Built for Homes &amp; Schools
+              </span>
             </div>
           </div>
 
-          {/* Right: Text content */}
-          <div className="flex-1 min-w-0">
-            {/* Tag */}
-            <div className="inline-flex flex-wrap items-center gap-2 mb-6">
-              <div className="inline-flex items-center gap-2 bg-primary/20 border border-primary/30 rounded-full px-4 py-1.5">
-                <span className="text-xs font-bold text-primary uppercase tracking-widest">NEP 2020 Aligned</span>
+          {/* Right: Clean Official Emblem Showcase Card */}
+          <div className="lg:col-span-5 animate-reveal-up" style={{ animationDelay: '120ms' }}>
+            <div className="rounded-3xl bg-white/[0.04] border border-white/15 backdrop-blur-md p-6 sm:p-8 shadow-warm-lg">
+              <div className="relative w-full aspect-square max-w-[300px] mx-auto mb-6">
+                <div className="absolute inset-4 rounded-full bg-saffron-gradient blur-3xl opacity-20" />
+                <Image
+                  src="/assets/images/BJY_Logo-1788517325077.png"
+                  alt="Bharath JnanaYatra — An Adventure into Indian Knowledge Systems"
+                  fill
+                  className="object-contain drop-shadow-2xl"
+                  priority
+                />
               </div>
-              <div className="inline-flex items-center gap-2 bg-green-500/20 border border-green-500/30 rounded-full px-4 py-1.5">
-                <span className="text-xs font-bold text-green-400 uppercase tracking-widest">Gamified IKS Learning</span>
+
+              <div className="grid grid-cols-3 gap-3 pt-5 border-t border-white/10">
+                {pillars.map((p) => (
+                  <div key={p.label} className="text-center">
+                    <div className="text-[10px] font-bold uppercase tracking-wider text-white/50 mb-0.5">
+                      {p.label}
+                    </div>
+                    <div className="text-xs font-bold text-white">{p.value}</div>
+                  </div>
+                ))}
               </div>
-            </div>
-
-            <p className="text-3xl font-bold mb-10 max-w-2xl leading-relaxed" style={{ color: '#eff5f5' }}>
-              Looking to give your child ancient Indian wisdom and essential life skills?
-            </p>
-
-            <div className="flex flex-wrap gap-4">
-              <Link
-                href="/sign-up-login-screen"
-                className="flex items-center gap-2 bg-saffron-gradient text-white font-bold px-8 py-4 rounded-2xl hover:opacity-90 active:scale-95 transition-all duration-150 shadow-warm-lg text-base"
-              >
-                <Sparkles size={18} />
-                Start Your Journey
-              </Link>
-              <Link
-                href="/knowledge-worlds-hub"
-                className="flex items-center gap-2 bg-white/10 border border-white/25 text-white font-bold px-8 py-4 rounded-2xl hover:bg-white/20 active:scale-95 transition-all duration-150 text-base backdrop-blur-sm"
-              >
-                <Compass size={18} />
-                Explore Worlds
-              </Link>
             </div>
           </div>
         </div>
-      </div>
-
-      {/* Bottom wave */}
-      <div className="absolute bottom-0 left-0 right-0">
-        <svg viewBox="0 0 1440 60" className="w-full fill-background">
-          <path d="M0,30 C360,60 1080,0 1440,30 L1440,60 L0,60 Z" />
-        </svg>
       </div>
     </section>
   );

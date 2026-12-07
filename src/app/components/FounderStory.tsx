@@ -1,9 +1,9 @@
 import React from 'react';
-
+import Image from 'next/image';
 
 export default function FounderStory() {
   return (
-    <section className="w-full py-20 px-4 lg:px-8 xl:px-10 2xl:px-16 bg-indigo-deep">
+    <section id="about" className="w-full py-20 px-4 lg:px-8 xl:px-10 2xl:px-16 bg-indigo-deep">
       <div className="max-w-screen-2xl mx-auto">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
           <div>
@@ -37,11 +37,12 @@ export default function FounderStory() {
           </div>
 
           <div className="flex flex-col items-center gap-6">
-            <div className="relative w-80 h-80 rounded-full overflow-hidden border-4 border-primary/40 shadow-warm-lg">
-              <img
+            <div className="relative w-72 aspect-[3/4] rounded-3xl overflow-hidden border-4 border-primary/40 shadow-warm-lg">
+              <Image
                 src="/assets/images/IMG_1877__1_-1790516705016.jpg"
                 alt="Harshitha Saladi, Founder of Bharath JnanaYatra"
-                style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'top', display: 'block', imageRendering: 'auto' }}
+                fill
+                className="object-cover object-top"
               />
             </div>
             <div className="text-center">
