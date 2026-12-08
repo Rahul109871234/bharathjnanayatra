@@ -6,7 +6,7 @@ import { ArrowRight } from 'lucide-react';
 const pillars = [
   { label: 'Realms', value: '6 IKS Worlds' },
   { label: 'Ages', value: '8–16 Years' },
-  { label: 'Safety', value: 'Ad-Free · DPDP' },
+  { label: 'Focus', value: 'Life Skills' },
 ];
 
 export default function HeroSection() {
