@@ -1,7 +1,6 @@
 import React from 'react';
 import Link from 'next/link';
 import AppLogo from '@/components/ui/AppLogo';
-import { ShieldCheck } from 'lucide-react';
 
 export default function HomeFooter() {
   return (
@@ -16,13 +15,9 @@ export default function HomeFooter() {
                 <span className="text-white/50 text-xs">भारत ज्ञानयात्रा</span>
               </div>
             </div>
-            <p className="text-white/70 text-sm leading-relaxed max-w-sm mb-4">
+            <p className="text-white/70 text-sm leading-relaxed max-w-sm">
               Transforming India&apos;s ancient knowledge traditions into meaningful learning adventures for the digital generation.
             </p>
-            <div className="inline-flex items-center gap-2 text-xs text-emerald-300 bg-emerald-500/10 border border-emerald-400/20 rounded-full px-3 py-1">
-              <ShieldCheck size={14} />
-              <span>Child-safe · No tracking · DPDP Act 2023 aligned</span>
-            </div>
           </div>
 
           <div>
@@ -43,7 +38,7 @@ export default function HomeFooter() {
           </div>
 
           <div>
-            <h4 className="text-white font-bold text-sm mb-4 uppercase tracking-widest">Company</h4>
+            <h4 className="text-white font-bold text-sm mb-4 uppercase tracking-widest">Connect</h4>
             <ul className="space-y-2">
               {[
                 { label: 'Founder\'s Story', href: '/about' },
@@ -55,6 +50,22 @@ export default function HomeFooter() {
                   </Link>
                 </li>
               ))}
+              <li>
+                <a
+                  href="mailto:info@bharathjnanayatra.com"
+                  className="text-white/75 hover:text-white text-sm transition-colors"
+                >
+                  info@bharathjnanayatra.com
+                </a>
+              </li>
+              <li>
+                <a
+                  href="tel:7794064239"
+                  className="text-white/75 hover:text-white text-sm transition-colors font-tabular"
+                >
+                  7794064239
+                </a>
+              </li>
             </ul>
           </div>
         </div>

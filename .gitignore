@@ -39,3 +39,8 @@ turbo/
 .env
 .env.local
 .env.*.local
+
+# Local dev auth/waitlist fallback data
+Data/users-local.json
+Data/consents-local.json
+Data/waitlist-submissions.json

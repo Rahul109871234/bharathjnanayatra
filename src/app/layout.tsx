@@ -39,8 +39,8 @@ export default function RootLayout({
           toastOptions={{
             style: {
               background: '#FFFFFF',
-              border: '1px solid #E8D5B0',
-              color: '#1C1410',
+              border: '1px solid #E2E8F0',
+              color: '#0F172A',
               fontFamily: 'var(--font-plus-jakarta-sans)',
             },
           }}

@@ -3,28 +3,28 @@
 @tailwind utilities;
 
 :root {
-  --background: #FEFAE0;
-  --foreground: #1C1410;
-  --primary: #FF6B35;
+  --background: #FFFFFF;
+  --foreground: #0F172A;
+  --primary: #D97706;
   --primary-foreground: #FFFFFF;
-  --secondary: #2D6A4F;
+  --secondary: #1E3A5F;
   --secondary-foreground: #FFFFFF;
-  --accent: #F4A261;
-  --accent-foreground: #1C1410;
-  --muted: #F5EDD6;
-  --muted-foreground: #7A6652;
+  --accent: #F59E0B;
+  --accent-foreground: #0F172A;
+  --muted: #F8FAFC;
+  --muted-foreground: #475569;
   --card: #FFFFFF;
-  --card-foreground: #1C1410;
-  --border: #E8D5B0;
-  --input: #F0E6C8;
-  --ring: #FF6B35;
+  --card-foreground: #0F172A;
+  --border: #E2E8F0;
+  --input: #F1F5F9;
+  --ring: #F59E0B;
   --radius: 1rem;
-  --indigo: #264653;
+  --indigo: #1B2A4A;
   --indigo-foreground: #FFFFFF;
-  --lotus: #E76F51;
-  --gold: #F4A261;
-  --forest: #2D6A4F;
-  --cream: #FEFAE0;
+  --lotus: #F59E0B;
+  --gold: #F59E0B;
+  --forest: #1E3A5F;
+  --cream: #F8FAFC;
   --font-sans: var(--font-plus-jakarta-sans), sans-serif;
 }
 
@@ -68,15 +68,15 @@
   }
 
   .bg-saffron-gradient {
-    background: linear-gradient(135deg, #FF6B35 0%, #F4A261 100%);
+    background: linear-gradient(135deg, #D97706 0%, #F59E0B 100%);
   }
 
   .bg-forest-gradient {
-    background: linear-gradient(135deg, #2D6A4F 0%, #40916C 100%);
+    background: linear-gradient(135deg, #1B2A4A 0%, #2B4570 100%);
   }
 
   .bg-indigo-gradient {
-    background: linear-gradient(135deg, #264653 0%, #3A6B7E 100%);
+    background: linear-gradient(135deg, #131F38 0%, #1B2A4A 100%);
   }
 
   .bg-world-card-hover {
@@ -162,7 +162,7 @@
   }
 
   .gradient-text-saffron {
-    background: linear-gradient(135deg, #FF6B35, #F4A261);
+    background: linear-gradient(135deg, #F59E0B, #FBBF24);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;

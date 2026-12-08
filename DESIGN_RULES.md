@@ -2,16 +2,16 @@
 
 This rulebook defines the visual, architectural, and content standards for **Bharath JnanaYatra**.
 
-## 1. Brand Color System (Heritage Palette)
+## 1. Brand Color System (Indigo/Navy + Crisp White + Warm Amber)
 Always use the official Tailwind / CSS custom properties in `src/styles/tailwind.css`:
-- **Cream Base (`--background`)**: `#FEFAE0`
-- **Deep Indigo (`--indigo`)**: `#264653`
-- **Saffron Primary (`--primary`)**: `#FF6B35`
-- **Forest Secondary (`--secondary`)**: `#2D6A4F`
-- **Warm Gold (`--gold`)**: `#F4A261`
-- **Ink Foreground (`--foreground`)**: `#1C1410`
+- **Crisp White Base (`--background`)**: `#FFFFFF` (Subtle surface `--muted`: `#F8FAFC`)
+- **Deep Indigo / Navy (`--indigo`)**: `#1B2A4A`
+- **Warm Amber Primary (`--primary`)**: `#D97706` / `#F59E0B`
+- **Highlight Gold (`--gold`)**: `#F59E0B` / `#FBBF24`
+- **Slate Ink (`--foreground`)**: `#0F172A`
+- **Clean Hairline Border (`--border`)**: `#E2E8F0`
 
-Do not introduce off-brand neon colors or cold generic blues.
+Do not introduce off-brand neon colors or heavy cream backgrounds.
 
 ## 2. Executive Multi-Page Architecture
 - Keep pages focused and scannable (inspired by high-trust product sites like `secvault.rakshachakra.com`):
@@ -23,14 +23,15 @@ Do not introduce off-brand neon colors or cold generic blues.
 - Do **not** embed gameplay/player HUDs (`XP`, `Streaks`, `Enter World` game lobbies) into the public showcase navigation.
 
 ## 3. Knowledge Worlds Slide Standard
-- Present the 6 Knowledge Worlds as **full-bleed interactive slides** where each world's regional theme acts as the full slide background (`WorldsPreview.tsx`), never as a cluttered grid of small cards.
-- Every world must be anchored in a real Indian cultural region:
-  1. **Observatory of Aryabhata** — *Hanle, Leh-Ladakh*
-  2. **Forest of Ayurveda** — *Kerala & Western Ghats*
-  3. **Valley of Yoga** — *Rishikesh, Uttarakhand*
-  4. **Kingdom of Stories** — *Varanasi & Deccan Courtyards*
-  5. **Garden of Ecology** — *Mawphlang Sacred Groves, Meghalaya*
-  6. **Temple of Arts** — *Thanjavur & Hampi*
+- Present the 6 Knowledge Worlds as **full-bleed interactive slides** where each world's biome theme acts as the full slide background (`WorldsPreview.tsx`), never as a cluttered grid of small cards.
+- Use **one unified slide navigation bar** (the bottom 6-world selector strip + keyboard arrows + auto-scroll) rather than duplicate arrow controls.
+- Use **evocative biome themes** rather than specific real-world place names to avoid trademark or geographic disputes:
+  1. **Observatory of Aryabhata** — *High-Altitude Starry Sky*
+  2. **Forest of Ayurveda** — *Tropical Herb Forest*
+  3. **Valley of Yoga** — *Serene River Valley*
+  4. **Kingdom of Stories** — *Heritage Story Courtyard*
+  5. **Garden of Ecology** — *Ancient Sacred Grove*
+  6. **Temple of Arts** — *Classical Stone Courtyard*
 
 ## 4. Imagery & Iconography Rules
 - **No AI-looking thumbnails or generic stock screenshots** on cards.
