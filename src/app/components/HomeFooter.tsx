@@ -43,6 +43,7 @@ export default function HomeFooter() {
               {[
                 { label: 'Founder\'s Story', href: '/about' },
                 { label: 'Early Access Pass', href: '/waitlist' },
+                { label: 'Sign In / Sign Up', href: '/sign-up-login-screen' },
               ].map((l) => (
                 <li key={`footer-link-${l.label}`}>
                   <Link href={l.href} className="text-white/60 hover:text-white text-sm transition-colors">
