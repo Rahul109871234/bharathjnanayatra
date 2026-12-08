@@ -11,17 +11,22 @@ export default function HomeFooter() {
             <div className="flex items-center gap-2.5 mb-4">
               <AppLogo size={36} />
               <div>
-                <span className="font-extrabold text-white text-base block">Bharath JnanaYatra</span>
+                <span className="font-extrabold text-white text-base block">
+                  Bharath JnanaYatra
+                </span>
                 <span className="text-white/50 text-xs">भारत ज्ञानयात्रा</span>
               </div>
             </div>
             <p className="text-white/70 text-sm leading-relaxed max-w-sm">
-              Transforming India&apos;s ancient knowledge traditions into meaningful learning adventures for the digital generation.
+              Transforming India&apos;s ancient knowledge traditions into meaningful learning
+              adventures for the digital generation.
             </p>
           </div>
 
           <div>
-            <h4 className="text-white font-bold text-sm mb-4 uppercase tracking-widest">Platform</h4>
+            <h4 className="text-white font-bold text-sm mb-4 uppercase tracking-widest">
+              Platform
+            </h4>
             <ul className="space-y-2">
               {[
                 { label: 'Home', href: '/' },
@@ -29,7 +34,10 @@ export default function HomeFooter() {
                 { label: 'For Schools', href: '/schools' },
               ].map((l) => (
                 <li key={`footer-${l.label}`}>
-                  <Link href={l.href} className="text-white/60 hover:text-white text-sm transition-colors">
+                  <Link
+                    href={l.href}
+                    className="text-white/60 hover:text-white text-sm transition-colors"
+                  >
                     {l.label}
                   </Link>
                 </li>
@@ -41,11 +49,14 @@ export default function HomeFooter() {
             <h4 className="text-white font-bold text-sm mb-4 uppercase tracking-widest">Connect</h4>
             <ul className="space-y-2">
               {[
-                { label: 'Founder\'s Story', href: '/about' },
+                { label: "Founder's Story", href: '/about' },
                 { label: 'Early Access Pass', href: '/waitlist' },
               ].map((l) => (
                 <li key={`footer-link-${l.label}`}>
-                  <Link href={l.href} className="text-white/60 hover:text-white text-sm transition-colors">
+                  <Link
+                    href={l.href}
+                    className="text-white/60 hover:text-white text-sm transition-colors"
+                  >
                     {l.label}
                   </Link>
                 </li>
@@ -60,10 +71,11 @@ export default function HomeFooter() {
               </li>
               <li>
                 <a
-                  href="tel:7794064239"
+                  href="tel:
+                  +91 7794064239"
                   className="text-white/75 hover:text-white text-sm transition-colors font-tabular"
                 >
-                  7794064239
+                  +91-7794064239
                 </a>
               </li>
             </ul>
@@ -73,7 +85,9 @@ export default function HomeFooter() {
         <div className="mandala-divider mb-6" />
         <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
           <p className="text-white/40 text-xs">© 2026 Bharath JnanaYatra. All rights reserved.</p>
-          <p className="text-white/40 text-xs italic">ज्ञानं परमं ध्येयम् — Knowledge is the supreme goal</p>
+          <p className="text-white/40 text-xs italic">
+            ज्ञानं परमं ध्येयम् — Knowledge is the supreme goal
+          </p>
         </div>
       </div>
     </footer>

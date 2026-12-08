@@ -6,7 +6,7 @@ export async function GET(req: NextRequest) {
   const clientId = process.env.GOOGLE_CLIENT_ID;
   if (!clientId) {
     return NextResponse.redirect(
-      new URL('/sign-up-login-screen?error=google_not_configured', req.url)
+      new URL('/login?error=google_not_configured', req.url)
     );
   }
 

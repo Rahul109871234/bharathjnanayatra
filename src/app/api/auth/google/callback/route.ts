@@ -19,13 +19,13 @@ export async function GET(req: NextRequest) {
   store.delete('bjy_oauth_state');
 
   if (!code || !state || !expectedState || state !== expectedState) {
-    return NextResponse.redirect(new URL('/sign-up-login-screen?error=oauth_state', req.url));
+    return NextResponse.redirect(new URL('/login?error=oauth_state', req.url));
   }
 
   const clientId = process.env.GOOGLE_CLIENT_ID;
   const clientSecret = process.env.GOOGLE_CLIENT_SECRET;
   if (!clientId || !clientSecret) {
-    return NextResponse.redirect(new URL('/sign-up-login-screen?error=google_not_configured', req.url));
+    return NextResponse.redirect(new URL('/login?error=google_not_configured', req.url));
   }
 
   const origin = process.env.NEXT_PUBLIC_SITE_URL || url.origin;
@@ -45,7 +45,7 @@ export async function GET(req: NextRequest) {
     });
     const tokenJson = await tokenRes.json();
     if (!tokenRes.ok || !tokenJson?.access_token) {
-      return NextResponse.redirect(new URL('/sign-up-login-screen?error=oauth_token', req.url));
+      return NextResponse.redirect(new URL('/login?error=oauth_token', req.url));
     }
 
     const userRes = await fetch('https://openidconnect.googleapis.com/v1/userinfo', {
@@ -53,7 +53,7 @@ export async function GET(req: NextRequest) {
     });
     const profile = (await userRes.json()) as GoogleUserInfo;
     if (!userRes.ok || !profile?.sub || !profile?.email) {
-      return NextResponse.redirect(new URL('/sign-up-login-screen?error=oauth_profile', req.url));
+      return NextResponse.redirect(new URL('/login?error=oauth_profile', req.url));
     }
 
     const email = profile.email.toLowerCase();
@@ -87,6 +87,6 @@ export async function GET(req: NextRequest) {
     await setSessionCookie({ uid, email, name, role });
     return NextResponse.redirect(new URL('/knowledge-worlds-hub', req.url));
   } catch {
-    return NextResponse.redirect(new URL('/sign-up-login-screen?error=oauth_failed', req.url));
+    return NextResponse.redirect(new URL('/login?error=oauth_failed', req.url));
   }
 }

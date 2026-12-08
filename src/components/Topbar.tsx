@@ -56,7 +56,7 @@ export default function Topbar() {
         {/* Right Showcase CTA */}
         <div className="hidden md:flex items-center gap-3">
           <Link
-            href="/sign-up-login-screen"
+            href="/login"
             className="px-4 py-2 rounded-xl text-sm font-semibold text-foreground/80 hover:text-primary hover:bg-muted transition-all duration-150"
           >
             Sign In
@@ -101,11 +101,11 @@ export default function Topbar() {
             })}
             <div className="pt-3 border-t border-border mt-2 flex flex-col gap-2">
               <Link
-                href="/sign-up-login-screen"
+                href="/login"
                 onClick={() => setMobileOpen(false)}
                 className="flex items-center justify-center border border-border bg-card text-foreground text-sm font-bold px-5 py-3 rounded-xl w-full"
               >
-                Sign In / Sign Up
+                Sign In
               </Link>
               <Link
                 href="/waitlist"
